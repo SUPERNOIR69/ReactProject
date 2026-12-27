@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CaliHub</title>
+    <script>
+      // Apply saved theme before first paint (prevents a light/dark flash).
+      (function () {
+        try {
+          var m = localStorage.getItem("calihub:theme") || "system";
+          var dark = m === "dark" || (m === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var r = document.documentElement;
+          if (dark) r.classList.add("dark");
+          var a = localStorage.getItem("calihub:accent");
+          if (a) r.setAttribute("data-accent", a);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

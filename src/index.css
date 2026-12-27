@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* Dark mode is class-based (<html class="dark">), toggled by ThemeContext. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────── Semantic colour tokens ─────────
+   Components use bg-bg, bg-surface, text-fg, text-muted, bg-accent … and
+   never a hard-coded colour, so light/dark and accent changes are global. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+  --color-danger: var(--danger);
+}
+
+/* Light (default) */
+:root {
+  color-scheme: light;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --fg: #18181b;
+  --muted: #52525b;
+  --subtle: #71717a;
+  --line: rgb(0 0 0 / 0.1);
+  --danger: #dc2626;
+  --accent-text: var(--accent-text-light);
+}
+
+/* Dark */
+.dark {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #18181b;
+  --surface-2: #27272a;
+  --fg: #fafafa;
+  --muted: #a1a1aa;
+  --subtle: #8b8b95;
+  --line: rgb(255 255 255 / 0.1);
+  --danger: #f87171;
+  --accent-text: var(--accent-text-dark);
+}
+
+/* ───────── Accent presets (chosen in Admin → Settings) ─────────
+   --accent        fill colour (buttons, badges)
+   --accent-hover  hover fill
+   --accent-fg     text drawn on top of the fill
+   --accent-text-* accent used as TEXT on the page background
+                   (darker in light mode so it stays readable)            */
+:root,
+[data-accent="orange"] {
+  --accent: #f97316;
+  --accent-hover: #fb923c;
+  --accent-fg: #18181b;
+  --accent-text-light: #c2410c;
+  --accent-text-dark: #fb923c;
+}
+[data-accent="lime"] {
+  --accent: #a3e635;
+  --accent-hover: #bef264;
+  --accent-fg: #18181b;
+  --accent-text-light: #4d7c0f;
+  --accent-text-dark: #a3e635;
+}
+[data-accent="sky"] {
+  --accent: #0ea5e9;
+  --accent-hover: #38bdf8;
+  --accent-fg: #09090b;
+  --accent-text-light: #0369a1;
+  --accent-text-dark: #38bdf8;
+}
+[data-accent="violet"] {
+  --accent: #7c3aed;
+  --accent-hover: #8b5cf6;
+  --accent-fg: #ffffff;
+  --accent-text-light: #6d28d9;
+  --accent-text-dark: #a78bfa;
+}
+[data-accent="emerald"] {
+  --accent: #10b981;
+  --accent-hover: #34d399;
+  --accent-fg: #052e16;
+  --accent-text-light: #047857;
+  --accent-text-dark: #34d399;
+}
+[data-accent="rose"] {
+  --accent: #e11d48;
+  --accent-hover: #f43f5e;
+  --accent-fg: #ffffff;
+  --accent-text-light: #be123c;
+  --accent-text-dark: #fb7185;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* Smooth theme switch without animating layout */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease !important;
+}
