@@ -14,7 +14,7 @@ import ExercisesAdmin from "./admin/ExercisesAdmin";
 import ProgramsAdmin from "./admin/ProgramsAdmin";
 import EquipmentAdmin from "./admin/EquipmentAdmin";
 import SettingsAdmin from "./admin/SettingsAdmin";
-
+// Testing git change
 function NotFound() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-bg px-6 text-center text-fg">
@@ -30,7 +30,7 @@ function NotFound() {
 function App() {
   return (
     <BrowserRouter>
-      <Navbar/>
+      <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/Exercises" element={<Exercises />} />
